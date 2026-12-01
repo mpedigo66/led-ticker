@@ -1,0 +1,15 @@
+[Unit]
+Description=LED matrix sports ticker
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=__REPO_DIR__
+ExecStart=__REPO_DIR__/venv/bin/python __REPO_DIR__/ticker.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

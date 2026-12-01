@@ -1,0 +1,8 @@
+[Unit]
+Description=Pull LED ticker updates from GitHub
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=__REPO_DIR__/update.sh

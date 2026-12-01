@@ -1,0 +1,95 @@
+# ---------------------------------------------------------------
+# LED Ticker configuration. Edit, commit, push - the Pi picks it up
+# on its next update (or run: sudo systemctl restart led-ticker).
+# ---------------------------------------------------------------
+
+[matrix]
+rows = 32                 # panel height in pixels
+cols = 64                 # width of ONE panel in pixels
+chain_length = 1          # number of panels daisy-chained end to end
+parallel = 1
+hardware_mapping = "adafruit-hat"   # "adafruit-hat" (HAT or Bonnet), "adafruit-hat-pwm" (if you did the PWM jumper mod), or "regular" (direct wiring)
+gpio_slowdown = 2         # Pi 4: try 2; raise to 3 or 4 if you see flicker or garbage
+brightness = 60           # 1-100
+pwm_bits = 11
+pwm_lsb_nanoseconds = 130
+disable_hardware_pulsing = false   # set true only if you skipped the sound-blacklist step
+# led_rgb_sequence = "RBG"         # uncomment if colors come out swapped
+# panel_type = "FM6126A"           # some newer panels need this to light up
+
+[display]
+font = "fonts/7x13B.bdf"  # copied in by install.sh; try 6x10.bdf (smaller) or 9x18B.bdf (bigger)
+speed_px_per_sec = 40
+fps = 60
+hide_final = false        # true = drop finished games from the ticker
+# baseline = 22           # vertical text position; auto-centered if omitted
+
+[display.colors]
+league    = "#4FA3FF"
+team      = "#FFFFFF"
+favorite  = "#FFB000"     # favorite teams are highlighted in this color
+score     = "#FFE000"
+live      = "#30FF30"
+final     = "#A0A0A0"
+scheduled = "#80C0FF"
+separator = "#555555"
+news      = "#FFFFFF"
+
+[refresh]
+seconds = 45              # how often to pull new scores
+
+[favorites]
+teams = []                # ESPN abbreviations, e.g. ["DET", "TB", "MIA"]
+only_favorites = false    # true = show only games involving favorites
+
+# --- Leagues (ESPN sport/league paths). Set enabled = false to hide one. ---
+[[leagues]]
+label = "NFL"
+sport = "football"
+league = "nfl"
+
+[[leagues]]
+label = "NBA"
+sport = "basketball"
+league = "nba"
+
+[[leagues]]
+label = "NHL"
+sport = "hockey"
+league = "nhl"
+
+[[leagues]]
+label = "MLB"
+sport = "baseball"
+league = "mlb"
+
+[[leagues]]
+label = "CFB"
+sport = "football"
+league = "college-football"
+enabled = false
+
+[[leagues]]
+label = "CBB"
+sport = "basketball"
+league = "mens-college-basketball"
+enabled = false
+
+[[leagues]]
+label = "EPL"
+sport = "soccer"
+league = "eng.1"
+enabled = false
+
+# --- Optional news headlines mixed into the scroll ---
+[news]
+enabled = false
+max_items_per_feed = 5
+
+[[news.feeds]]
+label = "NEWS"
+url = "https://feeds.npr.org/1001/rss.xml"
+
+[[news.feeds]]
+label = "ESPN"
+url = "https://www.espn.com/espn/rss/news"
